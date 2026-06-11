@@ -1,0 +1,19 @@
+services:
+  angular:
+    build:
+      context: .
+      target: dev
+    container_name: angular-gifs-app
+    ports:
+      - '4200:4200'
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      NG_CLI_ANALYTICS: 'false'
+      CHOKIDAR_USEPOLLING: 'true'
+      WATCHPACK_POLLING: 'true'
+      HOST: '0.0.0.0'
+    stdin_open: true
+    tty: true
+    command: npm start -- --host=0.0.0.0 --poll=2000
