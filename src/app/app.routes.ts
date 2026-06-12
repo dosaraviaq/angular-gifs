@@ -1,8 +1,10 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './auth/auth-guard';
 
 export const routes: Routes = [
   {
     path: 'dashboard',
+    canActivate: [authGuard],
     loadComponent: () => import('./gifs/pages/dashboard-page/dashboard-page'),
     children:[
       {
@@ -18,10 +20,20 @@ export const routes: Routes = [
         loadComponent: () => import('./gifs/pages/gif-history/gif-history')
       },
       {
+        path: '',
+        redirectTo: 'trending',
+        pathMatch: 'full',
+      },
+      {
         path: '**',
         redirectTo: 'trending',
       }
     ]
+  },
+   {
+    path: '',
+    redirectTo: 'dashboard',
+    pathMatch: 'full',
   },
   {
     path: '**',
